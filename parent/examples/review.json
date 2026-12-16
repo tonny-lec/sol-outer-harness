@@ -1,0 +1,9 @@
+{
+  "objective": "今回の変更を読み取り専用でレビューし、リスクと未確認点を報告する。",
+  "requirements": {
+    "review": {"criterion":"影響する呼出元を確認し、再現した問題、コードから分かるリスク、未確認点をファイルと行番号付きで区別する。","source":"request","ref":"レビュー依頼"}
+  },
+  "non_goals": ["修正", "外部への投稿"],
+  "steps": [{"id":"inspect","strategy":"review","goal":"現在の差分に焦点を当て、想定外の変更を調べる。"}],
+  "limits": {"max_sessions": 2, "session_seconds": 900, "repairs": 0}
+}

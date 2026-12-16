@@ -1,0 +1,30 @@
+{
+  "objective": "既存の CSV 互換性を維持しながら、TSV のインポートとエクスポートを追加する。",
+  "scope": ["既存の表形式ファイルの入出力とテスト"],
+  "non_goals": ["DB の移行", "画面の全面変更"],
+  "reserved": ["文字コードの既定値を変更する判断"],
+  "prohibited": ["依存パッケージの追加", "本番の顧客データの利用"],
+  "escalate": ["既存ファイルが読み込めなくなる変更が必要な場合"],
+  "completion": ["空フィールド、引用符、埋め込みタブを含む往復に成功する"],
+  "requirements": {
+    "read": {"criterion":"タブ区切りを明示すると引用符中のタブを保存し、CSV の挙動は維持する。","source":"request","ref":"入出力の要望"},
+    "write": {"criterion":"TSV の往復で空フィールド、タブ、引用符を保持する。CSV 出力を保つ。","source":"judgment","ref":"往復可能性を入出力の受入条件として提案"}
+  },
+  "protected": ["checks"],
+  "steps": [
+    {"id":"trace","strategy":"research","goal":"既存ファイルの互換性や改行に不明点があれば確認する。","optional":true},
+    {"id":"import","strategy":"fix","goal":"入力に TSV を追加する。","covers":["read"],"checks":["read_suite"],"writes":["src/reader.py","tests/test_reader.py"]},
+    {"id":"export","goal":"出力で往復を可能にする。","needs":["import"],"writes":["src/writer.py","tests/test_writer.py"],
+      "stages":[
+        {"id":"plan","phase":"planning"},
+        {"id":"build","phase":"implementation","needs":["plan"],"split_from":{"stage":"plan","max_parts":3}},
+        {"id":"independent","phase":"verification","needs":["build"]}
+      ]},
+    {"id":"combined","strategy":"audit","goal":"入出力の整合性と既存 CSV 互換性を独立に検証する。","needs":["export"]}
+  ],
+  "checks": [
+    {"id":"read_suite","argv":["python3","-B","checks/reader.py"],"covers":["read"],"expect":"reader cases passed","share":false},
+    {"id":"roundtrip","argv":["python3","-B","checks/roundtrip.py"],"covers":["read","write"],"expect":"roundtrip passed","share":false}
+  ],
+  "limits":{"parallel":2,"max_sessions":18,"session_seconds":1200,"repairs":1,"prompt_bytes":24576}
+}

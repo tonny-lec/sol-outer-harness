@@ -1,0 +1,54 @@
+{
+  "intent": "ledger.py の net(entries) が返金を無視する不具合を修正する。",
+  "requirements": {
+    "negative": "[12, -5, 2] の純額が 9、[-5] が -5 になる。",
+    "control": "空の入力は 0、正数 [4, 8] は 12。入力のリストを変更しない。"
+  },
+  "constraints": [
+    "既存の関数名と引数を維持し、回帰テストを追加する。"
+  ],
+  "stages": [
+    {
+      "id": "fix",
+      "phase": "implementation",
+      "goal": "原因を再現して最小限の修正と対照試験を残す。",
+      "focus": [
+        "ledger.py"
+      ],
+      "writes": [
+        "ledger.py",
+        "test_ledger.py"
+      ]
+    },
+    {
+      "id": "verify",
+      "phase": "verification",
+      "needs": [
+        "fix"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "ledger",
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy\nnet = runpy.run_path(\"ledger.py\")[\"net\"]\nfor xs, expected in [([12,-5,2],9), ([-5],-5), ([],0), ([4,8],12)]:\n    before = xs[:]\n    if net(xs) != expected or xs != before: raise SystemExit(1)\nprint(\"ledger checks passed\")"
+      ],
+      "covers": [
+        "negative",
+        "control"
+      ],
+      "expect": "ledger checks passed",
+      "timeout": 20
+    }
+  ],
+  "limits": {
+    "max_sessions": 4,
+    "session_seconds": 900,
+    "repairs": 1
+  }
+}

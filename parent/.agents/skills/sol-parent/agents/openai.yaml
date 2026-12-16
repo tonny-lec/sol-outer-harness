@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sol 開発委任"
+  short_description: "自然言語の開発依頼を整理し、調査・実装・検証を Sol に委任する"
+  default_prompt: "$sol-parent でこの開発を管理し、重要な製品判断が必要なときに相談してください。"

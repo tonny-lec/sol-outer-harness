@@ -1,0 +1,115 @@
+{
+  "intent": "既存の Python 版データ取込機能に TSV の読み込みを追加し、CSV 互換性を保つ。",
+  "requirements": {
+    "tsv": "明示したタブ区切りに対応し、引用符内のタブをフィールド内容として扱う。",
+    "csv": "既存 CSV 入力と公開関数の戻り値を維持する。",
+    "errors": "列の不足は既存の入力エラー型で報告し、不完全な行を保存しない。"
+  },
+  "constraints": [
+    "既存のデータ形式と公開 API を壊さない。",
+    "標準ライブラリと既存依存だけを使う。"
+  ],
+  "protected": [
+    "checks/acceptance.py"
+  ],
+  "stages": [
+    {
+      "id": "read",
+      "phase": "research",
+      "goal": "読み込みと保存の境界、呼び出し元、既存の例を特定する。",
+      "focus": [
+        "src"
+      ]
+    },
+    {
+      "id": "edge",
+      "phase": "analysis",
+      "goal": "CSV の互換性と壊れた入力で見落としやすい条件を整理する。",
+      "focus": [
+        "tests"
+      ]
+    },
+    {
+      "id": "arch",
+      "phase": "architecture",
+      "needs": [
+        "read",
+        "edge"
+      ],
+      "goal": "二つ以上の拡張方法を同じ要件で比較し、選択根拠を残す。"
+    },
+    {
+      "id": "plan",
+      "phase": "planning",
+      "needs": [
+        "arch"
+      ]
+    },
+    {
+      "id": "build",
+      "phase": "implementation",
+      "goal": "取込からエラー処理まで、指定した機能を実装する。",
+      "needs": [
+        "plan"
+      ],
+      "writes": [
+        "src",
+        "tests"
+      ],
+      "split_from": {
+        "stage": "plan",
+        "max_parts": 3
+      },
+      "gate": true
+    },
+    {
+      "id": "tests",
+      "phase": "testing",
+      "needs": [
+        "build"
+      ],
+      "writes": [
+        "tests"
+      ],
+      "goal": "組合せと回帰を検査し、実装の不備があれば反例を記録する。"
+    },
+    {
+      "id": "review",
+      "phase": "review",
+      "needs": [
+        "tests"
+      ]
+    },
+    {
+      "id": "verify",
+      "phase": "verification",
+      "needs": [
+        "tests"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "acceptance",
+      "argv": [
+        "python3",
+        "-B",
+        "checks/acceptance.py"
+      ],
+      "covers": [
+        "tsv",
+        "csv",
+        "errors"
+      ],
+      "expect": "acceptance ok",
+      "timeout": 120
+    }
+  ],
+  "limits": {
+    "max_sessions": 18,
+    "session_seconds": 1800,
+    "parallel": 2,
+    "repairs": 1,
+    "prompt_bytes": 24576
+  }
+}

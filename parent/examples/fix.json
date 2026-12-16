@@ -1,0 +1,34 @@
+{
+  "objective": "ledger.net の純額計算に返金が含まれるようにする。",
+  "scope": ["純額関数と回帰テスト"],
+  "non_goals": ["表示や通貨換算の変更"],
+  "constraints": ["既存の関数名、引数、呼出元を保つ。回帰テストを残す。"],
+  "requirements": {
+    "R1": {
+      "criterion": "返金を加えた [12,-5,2] の純額は 9。返金だけの [-5] は -5。空の入力は 0、[4,8] は 12 を維持する。",
+      "source": "request",
+      "ref": "負数を無視する不具合と既存の合計動作"
+    }
+  },
+  "steps": [
+    {
+      "id": "repair",
+      "goal": "問題を再現して根本原因を修正し、正常例との比較を残す。",
+      "strategy": "fix",
+      "baseline": [{"check":"net","exit":1,"expect":"refund omitted; controls passed"}],
+      "focus": ["ledger.py"],
+      "writes": ["ledger.py", "test_ledger.py"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "net",
+      "argv": ["python3", "-I", "-B", "-c", "import runpy\nnet=runpy.run_path('ledger.py')['net']\nif net([])!=0 or net([4,8])!=12: raise SystemExit(2)\nx,y=net([12,-5,2]),net([-5])\nif (x,y)==(14,0):\n    print('refund omitted; controls passed')\n    raise SystemExit(1)\nif (x,y)!=(9,-5): raise SystemExit(2)\nprint('four ledger cases passed')"],
+      "covers": ["R1"],
+      "expect": "four ledger cases passed",
+      "timeout": 20,
+      "share": false
+    }
+  ],
+  "limits": {"max_sessions": 5, "session_seconds": 900, "repairs": 1}
+}
