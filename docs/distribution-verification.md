@@ -6,7 +6,7 @@
 
 ## 検証対象
 
-[ファイル一覧](../distribution/files.txt) が対象。`python3 -B tests/verify_sources.py` は許可したパスと検査したファイル集合の一致を確認する。各パス、Git の実行ビット相当、内容を長さ付きで SHA-256 に入力する。`implementation_sha256` は文書本文を除く実装と試験、使用例、登録情報、配布一覧を含む。`deliverable_sha256` はこの文書も含めた全体で、インストーラの版 ID と一致する。
+[ファイル一覧](../distribution/files.txt) が対象。`python3 -B tests/verify_sources.py` は許可したパスと検査したファイル集合の一致を確認する。各パス、Git の実行ビット相当、内容を長さ付きで SHA-256 に入力する。`implementation_sha256` は `docs/` を除く実装と試験、使用例、親 Skill と指示、登録情報、配布一覧を含む。`deliverable_sha256` はこの文書も含めた配布対象全体で、インストーラの版 ID と一致する。GitHub 向けの README、貢献・安全性ガイド、テンプレートはこの二つのハッシュに含まれない。リポジトリ全体の版には Git のコミット ID を使う。
 
 ## 配布経路での観測
 

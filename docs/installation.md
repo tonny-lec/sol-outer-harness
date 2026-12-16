@@ -14,20 +14,18 @@
 
 ### 取得
 
-配布元は GitHub の非公開リポジトリ [tonny-lec/sol-outer-harness](https://github.com/tonny-lec/sol-outer-harness) です。読取権限のあるアカウントを使い、既存の開発リポジトリの外で実行します。GitHub CLI を使う場合は `gh auth status --hostname github.com` で接続先を確認します。未ログインの場合は利用者自身が [`gh auth login --hostname github.com --web`](https://cli.github.com/manual/gh_auth_login) で認証してください。
+配布元は GitHub の公開リポジトリ [tonny-lec/sol-outer-harness](https://github.com/tonny-lec/sol-outer-harness) です。既存の開発リポジトリの外で実行します。通常の HTTPS 取得には GitHub CLI、ログイン、アクセストークンは不要です。ライセンスは未設定です。[公開範囲と利用条件](https://github.com/tonny-lec/sol-outer-harness/blob/develop/README.md#問い合わせと利用条件) も確認してください。
 
 ```sh
-gh repo clone tonny-lec/sol-outer-harness
+git clone https://github.com/tonny-lec/sol-outer-harness.git
 cd sol-outer-harness
 git rev-parse HEAD
 git status --porcelain
 ```
 
-GitHub CLI を使わない場合は、認証済みの Git で最初の一行を `git clone https://github.com/tonny-lec/sol-outer-harness.git` に置き換えられます。通常の取得先は `develop` です。[GitHub CLI の clone 手順](https://cli.github.com/manual/gh_repo_clone) も参照してください。
+最後のコマンドの出力が空であることを確認します。既定ブランチ `develop` は更新されます。同じ版を再現するときは、信頼できる経路で受け取った完全なコミット ID に `REVISION` を置き換え、`git switch --detach REVISION` を実行します。`git rev-parse HEAD` がその ID と一致することを確認します。取得先のコードを実行する前に出所を確認してください。インストーラ自身が計算するハッシュだけでは発行者を証明できません。[GitHub の clone 手順](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) と [署名の確認](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) も参照してください。
 
-最後のコマンドの出力が空であることを確認します。特定の配布版を使うときは、信頼できる経路で受け取った完全なコミット ID に `REVISION` を置き換え、`git switch --detach REVISION` を実行します。`git rev-parse HEAD` がその ID と一致することを確認します。署名付きタグを運用する場合は信頼した署名者と `git verify-tag TAG` の結果も確認します。取得先のコードを実行する前に出所を確認してください。インストーラ自身が計算するハッシュだけでは発行者を証明できません。[GitHub の clone 手順](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) と [署名の確認](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification) も参照してください。
-
-HTTPS を使う場合は配布元の HTTPS URL と承認済みの認証手段を使います。トークンやパスワードを URL、コマンド引数、会話、配布物へ入れないでください。非公開 GitHub への読取権限と Codex のログインは別々です。[GitHub の認証方法](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github)
+導入前に仕組みだけを確認するには `./sol parent validate --input parent/examples/review.json` を使います。`"kind":"report"` と `"required_sessions":1` が出れば、レビュー計画の構造を読み取れています。登録、Codex CLI の呼出し、作業記録の作成はありません。
 
 ## 2　導入と確認
 
@@ -45,7 +43,7 @@ python3 -I -B install.py
 |保存済み認証|`python3 -I -B install.py check --auth`|明示したときだけ [`codex login status`](https://learn.chatgpt.com/docs/cli/reference) の終了値を調べます。認証情報や生の出力を表示しません。|
 |ローカルの画面|`python3 -I -B install.py check --ui`|非表示の Tk ウィンドウを作成して破棄します。人の判断や承認を記録しません。|
 
-`check --auth --ui` も使えます。`check` は現在の clone、`smoke` は導入済みの版が対象です。`--json` を付けると親エージェントも結果を読めます。成功時は終了値 0、検査や登録での通常の拒否は 2 です。`smoke` の `review_proposal` は承認が必要な地点まで正常に進んだことを表します。
+`check --auth --ui` も使えます。`check` は現在の clone、`smoke` は導入済みの版が対象です。未登録時の `check` は成功しても「未導入」と表示します。「一時案件は承認待ちで停止しました」まで進めば検査は成功です。`--json` を付けると親エージェントも結果を読めます。成功時は終了値 0、検査や登録での通常の拒否は 2 です。`smoke --json` の `review_proposal` は承認が必要な地点まで正常に進んだことを表します。
 
 ### ログインと Sol の利用可否
 
@@ -127,7 +125,7 @@ python3 -I -B install.py uninstall
 
 |症状|対処|
 |---|---|
-|`git clone` が拒否される|非公開リポジトリの所在、アクセス権、組織の SSO、許可済みの SSH または HTTPS 認証を確認します。Sol のログインは GitHub の権限に影響しません。|
+|`git clone` が拒否される、認証を求められる|上記の HTTPS URL、同名の既存ディレクトリ、Git の URL 書換え設定、組織のネットワーク制限を確認します。トークンやパスワードを URL、コマンド引数、会話に入れないでください。Codex のログインは取得に関係しません。|
 |`sol` が見つからない、別の実行ファイルが出る|`command -v sol` と `status` を比較します。まず `"$HOME/.local/bin/sol" doctor --full` を使います。意図的に優先するときだけ現在のシェルで `export PATH="$HOME/.local/bin:$PATH"` を使えます。別の同名コマンドに注意してください。|
 |既存の登録と衝突する|`~/.local/bin/sol`、`~/.agents/skills/sol-parent`、`$CODEX_HOME/skills/sol-parent`、`~/.codex/skills/sol-parent` と保管先を確認します。由来不明のリンクを消したり、所有者や権限を一括で変えたりしないでください。|
 |Skill が表示されない|`status` と `smoke` を確認してセッションを開き直し、必要なら Codex を再起動します。別ユーザー、別 HOME、無効化設定、同名 Skill、一覧の上限と管理ポリシーを確認します。許可のある場合は clone の `parent/` を起点にする [従来の入口](../parent/AGENTS.md) も使えます。|
@@ -140,4 +138,6 @@ python3 -I -B install.py uninstall
 
 ## 配布担当者向け
 
-本体とこの文書を含む [一覧](../distribution/files.txt) だけが配布対象です。承認された配布時に、ファイル内容・実行ビット・隠しディレクトリ `parent/.agents` を含めてレビューしてください。`python3 -B tests/verify_sources.py` が出す `deliverable_sha256` が版 ID です。配布元を用意する際は非公開の権限、組織ポリシー、保護ブランチのレビュー、公開先と版の個別承認を守ります。配布時には URL、固定したコミット ID、版 ID とこの手順を渡します。認証情報や実際の `work.sqlite3` を Git に含めません。
+インストーラが登録するのは、本体とこの文書を含む [一覧](../distribution/files.txt) のファイルだけです。ルートの README や貢献・安全性ガイド、GitHub のテンプレートは clone で読めます。これらは導入先にコピーされません。`python3 -B tests/verify_sources.py` が出す `deliverable_sha256` が版 ID です。`docs/` の文書を変更すると版 ID も変わります。
+
+公開前にファイル内容、実行ビット、隠しディレクトリ `parent/.agents` を含めてレビューします。公開先と版の承認、組織のポリシーを確認し、URL、固定したコミット ID、版 ID とこの手順を渡します。認証情報や実際の `work.sqlite3` を Git に含めません。問題の報告には [公開してよい情報の範囲](https://github.com/tonny-lec/sol-outer-harness/blob/develop/SECURITY.md) を参照してください。

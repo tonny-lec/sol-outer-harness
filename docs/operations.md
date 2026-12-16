@@ -2,7 +2,7 @@
 
 実務 PC への登録は [導入手順](installation.md)、自然言語での依頼は [親の利用ガイド](parent-guide.md) から始めます。以下は従来の単一ジョブの操作です。親が管理するジョブの起動、承認、介入は [専用手順](../parent/.agents/skills/sol-parent/references/jobs.md) で行います。
 
-[設計](design.md) ／ [調査](research.md) ／ [検証記録](verification.md) ／ [モデル評価の計画](evaluation.md)
+[設計](design.md) ／ [調査](research.md) ／ [実行基盤の検証](verification.md) ／ [配布版の検証](distribution-verification.md) ／ [モデル評価の計画](evaluation.md)
 
 ## すぐに試せる操作
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 脆弱性に関する連絡
+    url: https://github.com/tonny-lec/sol-outer-harness/blob/develop/SECURITY.md
+    about: 詳細を公開せずに連絡先を確認する手順を案内します。
+  - name: 導入とトラブル対応
+    url: https://github.com/tonny-lec/sol-outer-harness/blob/develop/docs/installation.md
+    about: 取得、初回確認、Skill の登録、更新、復元、削除の手順を確認できます。

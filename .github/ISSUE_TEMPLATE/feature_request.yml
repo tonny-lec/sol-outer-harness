@@ -1,0 +1,34 @@
+name: 改善の提案
+description: 新しい機能、使い勝手、文書、検証方法などの改善を提案します。
+title: "[Proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **この投稿は公開されます。** 架空の例を使い、秘密や実案件の情報は含めないでください。
+        脆弱性が関係する場合は [非公開の連絡手順](https://github.com/tonny-lec/sol-outer-harness/blob/develop/SECURITY.md) を確認してください。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること
+      description: 誰が何をしようとして、どこで困りますか。
+      placeholder: "例　別の親に引き継ぐとき、判断を保留している案件だけを見つけたい。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 改善を確認できる例
+      description: どんな操作や結果があれば、問題が解決したと言えますか。
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 維持したい挙動や制約
+      description: 権限、互換性、費用、人の判断に残したい点などがあれば教えてください。
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 代替案や試した方法
+      description: 回避策や実装案があれば記載してください。

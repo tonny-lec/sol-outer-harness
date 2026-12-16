@@ -1,0 +1,39 @@
+name: 不具合の報告
+description: 導入、実行、引き継ぎ、文書などで期待と違った挙動を報告します。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **この投稿は公開されます。** 脆弱性の疑いがあればここには書かず、[非公開の連絡手順](https://github.com/tonny-lec/sol-outer-harness/blob/develop/SECURITY.md) を確認してください。
+        認証情報、個人情報、実データ、絶対パス、DB、会話やログの全文を含めないでください。実モデルでの再現は不要です。
+  - type: input
+    id: environment
+    attributes:
+      label: 版と環境
+      description: 分かる範囲でハーネスのコミット ID または導入版 ID、OS、Python、関係する場合は Codex CLI の版を記入してください。
+      placeholder: "例　macOS arm64、Python 3.13、Codex CLI 0.177.4、ハーネスの版は不明"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 架空のデータで操作を最小限に絞ってください。再現できない場合は発生直前の操作を教えてください。
+      placeholder: |
+        1. 公開リポジトリを新しいディレクトリに取得
+        2. ルートで python3 -I -B install.py check を実行
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した結果
+      description: どうなるはずでしたか。根拠にした文書の箇所があれば添えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の結果
+      description: 停止した段階、終了値、伏せ字にした短いエラーなど、公開できる観察だけを書いてください。
+    validations:
+      required: true

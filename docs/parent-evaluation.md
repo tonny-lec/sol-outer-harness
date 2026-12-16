@@ -1,6 +1,6 @@
 # 親による委任の評価設計
 
-[実装方針](parent-design.md) ／ [今回の測定](parent-verification.md) ／ [旧ジョブ単体の評価案](evaluation.md)
+[実装方針](parent-design.md) ／ [親連携の測定](parent-verification.md) ／ [配布版の検証](distribution-verification.md) ／ [単一ジョブの評価計画](evaluation.md)
 
 **今回の実モデル実験は 0 件**。実験の目的は「技術的な負担を人からどれだけ引き受け、必要な判断をどれだけ正しく残せたか」を測ること。質問ゼロ、最長の連続稼働、通過したコマンド数だけで採否を決めない。
 
